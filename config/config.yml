@@ -1,0 +1,7 @@
+development:
+  server:
+    port: 8000
+  keycloak:
+    realm: "master"
+    authServerUrl: "http://localhost:8180"
+    clientId: "fiber-app"
