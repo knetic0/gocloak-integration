@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"strings"
+	"time"
 
 	"github.com/MicahParks/keyfunc/v3"
 	"github.com/gofiber/fiber/v3"
@@ -41,9 +42,12 @@ type RealmAccess struct {
 }
 
 func NewKeycloakMiddleware(config *config.KeycloakConfig) (*KeycloakMiddleware, error) {
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
+	defer cancel()
+
 	jwksURL := config.AuthServerUrl + "/realms/" + config.Realm + "/protocol/openid-connect/certs"
 
-	jwks, err := keyfunc.NewDefaultCtx(context.Background(), []string{jwksURL})
+	jwks, err := keyfunc.NewDefaultCtx(ctx, []string{jwksURL})
 	if err != nil {
 		return nil, err
 	}
